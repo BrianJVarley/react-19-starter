@@ -18,6 +18,7 @@
     "lint": "eslint --cache --report-unused-disable-directives .",
     "test": "vitest",
     "typecheck": "tsc --build",
+    "start:postgress-svc": "brew services start postgresql@18",
     "build:types": "tsc --build",
     "build": "bun --filter @repo/email --filter @repo/web --filter @repo/api --filter @repo/app build",
     "generate:types": "bun wrangler types --config apps/api/wrangler.jsonc --include-runtime=false apps/api/types/cloudflare-env.d.ts && bun prettier --write apps/api/types/*-env.d.ts",
@@ -61,6 +62,7 @@
     "db:seed": "bun --cwd db seed",
     "db:seed:staging": "bun --cwd db seed:staging",
     "db:seed:prod": "bun --cwd db seed:prod",
+    "db:create": "bun --cwd db create",
     "db:export": "bun --cwd db export",
     "db:export:staging": "bun --cwd db export:staging",
     "db:export:prod": "bun --cwd db export:prod",
@@ -150,5 +152,8 @@
     "*": [
       "bunx prettier --check --ignore-unknown"
     ]
+  },
+  "dependencies": {
+    "postgres": "^3.4.9"
   }
 }
